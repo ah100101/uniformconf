@@ -4,6 +4,7 @@ import {
   enableContextDevTools,
   ContextPlugin,
   enableDebugConsoleLogDrain,
+  enableUniformInsights,
 } from "@uniformdev/context";
 import { NextCookieTransitionDataStore } from "@uniformdev/context-next";
 import { NextPageContext } from "next";
@@ -23,6 +24,21 @@ export function createUniformContext(serverContext?: NextPageContext) {
   // @see https://docs.uniform.app/integrations/data/google-analytics
   if (process.env.NEXT_PUBLIC_GA4_ID) {
     plugins.push(enableGoogleGtagAnalytics({ emitAll: true }));
+  }
+
+  // adding the insights plugin client-side only
+  if (typeof window !== 'undefined' && window.document) {
+    plugins.push(
+      // running against a local endpoint, will use edge middleware to rewrite to the actual endpoint
+      enableUniformInsights({
+        endpoint: {
+          apiKey: process.env.NEXT_PUBLIC_UNIFORM_INSIGHTS_KEY,
+          type: 'api',
+          host: process.env.NEXT_PUBLIC_UNIFORM_INSIGHTS_ENDPOINT,
+          projectId: process.env.NEXT_PUBLIC_UNIFORM_PROJECT_ID,
+        },
+      })
+    );
   }
 
   const context = new Context({

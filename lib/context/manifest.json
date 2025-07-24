@@ -1,8 +1,120 @@
 {
   "project": {
     "pz": {
+      "agg": {
+        "submitCallForPapers": {
+          "inputs": [
+            {
+              "dim": "callForPapers"
+            }
+          ]
+        },
+        "techies": {
+          "inputs": [
+            {
+              "dim": "1_dev"
+            }
+          ]
+        },
+        "nonTechies": {
+          "inputs": [
+            {
+              "dim": "1_mkt"
+            }
+          ]
+        }
+      },
+      "enr": {
+        "1": {
+          "cap": 100
+        },
+        "int": {
+          "cap": 100
+        }
+      },
       "sig": {
-        "launchCampaign": {
+        "visitedDevelopers": {
+          "str": 50,
+          "cap": 100,
+          "dur": "p",
+          "crit": {
+            "op": "&",
+            "type": "G",
+            "clauses": [
+              {
+                "path": {
+                  "cs": false,
+                  "op": "~",
+                  "rhs": "developers"
+                },
+                "type": "PV"
+              }
+            ]
+          }
+        },
+        "visitedSupport": {
+          "str": 10,
+          "cap": 100,
+          "dur": "s",
+          "crit": {
+            "op": "&",
+            "type": "G",
+            "clauses": [
+              {
+                "path": {
+                  "cs": false,
+                  "op": "~",
+                  "rhs": "support"
+                },
+                "type": "PV"
+              }
+            ]
+          }
+        },
+        "developers": {
+          "str": 50,
+          "cap": 100,
+          "dur": "s",
+          "crit": {
+            "op": "&",
+            "type": "G",
+            "clauses": [
+              {
+                "type": "QS",
+                "match": {
+                  "cs": false,
+                  "op": "=",
+                  "rhs": "developers"
+                },
+                "queryName": "utm_audience"
+              }
+            ]
+          }
+        },
+        "registrationComplete": {
+          "str": 100,
+          "cap": 100,
+          "dur": "t",
+          "crit": {
+            "op": "&",
+            "type": "G",
+            "clauses": [
+              {
+                "type": "CK",
+                "match": {
+                  "cs": false,
+                  "op": "=",
+                  "rhs": "true"
+                },
+                "cookieName": "unfrmconf_registered"
+              }
+            ]
+          },
+          "conversion": {
+            "freq": "O"
+          }
+        },
+        "callForPapers": {
           "str": 50,
           "cap": 100,
           "dur": "p",
@@ -15,15 +127,21 @@
                 "match": {
                   "cs": false,
                   "op": "=",
-                  "rhs": "launch"
+                  "rhs": "unfrmconf"
                 },
                 "queryName": "utm_campaign"
               }
             ]
+          },
+          "conversion": {
+            "freq": "O"
           }
         }
       }
     },
-    "test": {}
+    "test": {
+      "newTestForDemo": {},
+      "whyAttendTest": {}
+    }
   }
 }
